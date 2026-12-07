@@ -6,6 +6,8 @@ use namespace HTL\{PrintfStateMachine, SqlQueryfCodegen, TestChain};
 use function HTL\Expect\expect;
 
 final class ShapeKeys {
+  /* HH_FIXME[2049] */
+  <<__ShapeKey>>
   const string ID = 'id';
 }
 
