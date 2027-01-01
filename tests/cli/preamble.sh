@@ -5,10 +5,7 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT HUP INT TERM
 
 check() {
-  # Keep the native autoload database in a directory this test creates.
-  hhvm -dhhvm.autoload.enabled=true \
-    -dhhvm.autoload.db.path="$work/facts.db" \
-    bin/sql-queryf.hack --vanilla < "$work/input" > "$work/output"
+  hhvm bin/sql-queryf.hack --vanilla < "$work/input" > "$work/output"
   # Verify the real signer's digest against the exact formatted source.
   digest=$(sed -n "s/.*['\"]digest:\([0-9a-f]\{20\}\)['\"].*/\1/p" "$work/output")
   test "${#digest}" = 20
